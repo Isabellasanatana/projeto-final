@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equidade em Números</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Equidade em Números</h1>
+
+    <nav>
+      <button onclick="mostrarTela('home')">Início</button>
+      <button onclick="mostrarTela('login')">Login</button>
+      <button onclick="mostrarTela('dashboard')">Dashboard</button>
+      <button onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <section id="home">
+
+    <div class="hero">
+
+      <h2>Igualdade de Gênero</h2>
+
+      <p>
+         A igualdade de gênero busca garantir os mesmos direitos,
+        oportunidades e respeito para todas as pessoas.
+        Apesar dos avanços sociais, mulheres ainda enfrentam
+        desigualdades no mercado de trabalho, na política,
+        na educação e em cargos de liderança.
+      </p>
+
+      <img src="https://static.vecteezy.com/ti/vetor-gratis/p1/2972314-conceito-de-igualdade-de-genero-vetor.jpg"
+        alt="Igualdade de gênero">
+
+    </div>
+
+    <div class="box">
+
+      <h2>Reflexão</h2>
+
+      <p>
+        Você já parou para pensar por que homens e mulheres
+        ainda não têm as mesmas oportunidades em muitas áreas
+        da sociedade?
+      </p>
+
+    </div>
+
+    <div class="box">
+
+      <h2 class="destaque">Diferença Salarial</h2>
+
+      <p>
+        Em muitos países, mulheres recebem menos que homens
+        mesmo exercendo a mesma função e tendo a mesma qualificação.
+        Isso é conhecido como desigualdade salarial de gênero.
+      </p>
+
+    </div>
+
+    <div class="box">
+
+      <h2>História</h2>
+
+      <p>
+        Durante séculos, mulheres foram impedidas de estudar,
+        votar e trabalhar fora de casa.
+        No Brasil, o direito ao voto feminino foi conquistado em 1932.
+      </p>
+
+      <ul>
+        <li>Diferença salarial</li>
+        <li>Menor presença feminina em cargos de liderança</li>
+        <li>Violência contra a mulher</li>
+        <li>Estereótipos de gênero</li>
+      </ul>
+
+    </div>
+
+    <!-- OBJETIVOS DA ONU -->
+    <div class="box">
+
+      <h2>Objetivos da ONU</h2>
+
+      <p>
+        A Organização das Nações Unidas considera a igualdade
+        de gênero um dos principais objetivos globais para
+        construir uma sociedade mais justa, inclusiva e sustentável.
+      </p>
+
+    </div>
+
+    <!-- IMPORTÂNCIA DO SITE -->
+    <div class="box">
+
+      <h2>Por que este site foi criado?</h2>
+
+      <p>
+        O site <strong>Equidade em Números</strong> foi desenvolvido para
+    conscientizar a sociedade sobre a importância da igualdade de gênero
+    dentro das empresas e da comunidade.
+      </p>
+
+      <br>
+
+      <p>
+       Mesmo com muitos avanços, ainda existem desigualdades entre homens
+    e mulheres no mercado de trabalho. Muitas mulheres recebem salários
+    menores, enfrentam preconceitos e possuem menos oportunidades de liderança.
+      </p>
+
+      <br>
+
+  <p>
+    Por isso, o projeto foi criado para informar, educar e incentivar
+    mudanças positivas através de dados, metas e reflexões.
+  </p>
+
+    </div>
+
+    <!-- COMO O SITE AJUDA EMPRESAS -->
+<div class="box">
+
+  <h2>Como o site ajuda as empresas?</h2>
+
+  <p>
+    O site ajuda empresas e organizações a entenderem melhor a importância
+    da diversidade e da inclusão no ambiente de trabalho.
+  </p>
+
+  <br>
+
+  <p>
+    Através do dashboard e das metas, as empresas podem acompanhar
+    indicadores importantes relacionados à igualdade de gênero.
+  </p>
+
+  <br>
+
+  <p>
+    O projeto incentiva práticas mais justas, como:
+  </p>
+
+  <ul>
+    <li>Maior participação feminina em cargos de liderança</li>
+
+    <li>Redução da diferença salarial</li>
+
+    <li>Criação de ambientes mais respeitosos e inclusivos</li>
+
+    <li>Combate ao preconceito e à discriminação</li>
+
+    <li>Valorização da diversidade nas equipes</li>
+  </ul>
+
+  <br>
+
+  <p>
+    Empresas que investem em igualdade de gênero costumam ter:
+  </p>
+
+  <ul>
+    <li>Melhor desempenho profissional</li>
+
+    <li>Mais criatividade e inovação</li>
+
+    <li>Maior satisfação dos funcionários</li>
+
+    <li>Ambientes mais saudáveis e produtivos</li>
+
+    <li>Melhor imagem perante a sociedade</li>
+  </ul>
+
+</div>
+
+    <!-- OBJETIVO FINAL -->
+    <div class="box centralizado">
+
+      <h2>Objetivo do Projeto</h2>
+
+      <p>
+        O principal objetivo do <strong>Equidade em Números</strong>
+    é promover respeito, inclusão e oportunidades iguais
+    para todas as pessoas, ajudando a construir uma sociedade
+    mais justa, consciente e equilibrada.
+      </p>
+
+    </div>
+
+  </section>
+
+ <!-- LOGIN -->
+<section id="login" class="hidden">
+
+  <div class="box centralizado">
+
+    <h2>Login / Cadastro</h2>
+
+    <div class="inputs-login">
+
+      <!-- EMAIL -->
+      <div class="input-box">
+
+        <label>Email</label>
+
+        <input
+          id="email"
+          type="email"
+          placeholder="Digite seu email"
+        >
+
+      </div>
+
+      <!-- SENHA -->
+      <div class="input-box senha-box">
+
+        <label>Senha</label>
+
+        <input
+          id="senha"
+          type="password"
+          placeholder="Digite sua senha"
+        >
+
+        <span
+          id="iconeSenha"
+          onclick="mostrarSenha()"
+        >
+          🤍
+        </span>
+
+      </div>
+
+    </div>
+
+    <button onclick="login()">
+      Entrar / Cadastrar
+    </button>
+
+  </div>
+
+</section>
+
+      
+  <!-- PERFIL -->
+  <section id="perfil" class="hidden">
+
+    <div class="box centralizado">
+
+      <h2>Perfil da Organização</h2>
+
+      <input id="nomeOrg" placeholder="Nome da organização">
+
+      <select id="tipoOrg">
+        <option>Empresa</option>
+        <option>ONG</option>
+        <option>Instituição</option>
+      </select>
+
+      <input id="areaOrg" placeholder="Área de atuação">
+
+      <button onclick="salvarPerfil()">Salvar Perfil</button>
+
+    </div>
+
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="hidden">
+
+    <div class="box centralizado">
+
+      <h2>Dashboard da Equidade</h2>
+
+      <div class="cards">
+
+        <div class="card">
+          <h3>Liderança feminina</h3>
+          <p id="lideranca">0%</p>
+        </div>
+
+        <div class="card">
+          <h3>Gap salarial</h3>
+          <p id="salario">0%</p>
+        </div>
+
+        <div class="card">
+          <h3>Participação feminina</h3>
+          <p id="participacao">0%</p>
+        </div>
+
+      </div>
+
+      <br>
+
+      <button onclick="mostrarTela('metas')">Metas</button>
+
+      <button onclick="mostrarTela('apoio')">Apoio</button>
+
+    </div>
+
+  </section>
+
+  <!-- METAS -->
+  <section id="metas" class="hidden">
+
+    <div class="box">
+
+      <h2>Metas</h2>
+
+      <input id="tituloMeta" placeholder="Título">
+
+      <input id="descricaoMeta" placeholder="Descrição">
+
+      <input id="prazoMeta" type="date">
+
+      <button onclick="adicionarMeta()">Adicionar</button>
+
+      <ul id="listaMetas" class="metas-lista"></ul>
+
+    </div>
+
+  </section>
+
+  <!-- APOIO -->
+  <section id="apoio" class="hidden">
+
+    <div class="box centralizado">
+
+      <h2>Apoio e Informação</h2>
+
+      <p>
+        📞 Central de Atendimento à Mulher — Ligue 180
+      </p>
+
+      <br>
+
+      <p>
+        📚 Educação e conscientização ajudam a combater
+        desigualdades e violências de gênero.
+      </p>
+
+      <br>
+
+      <p>
+        💜 Incentivar mulheres em áreas como ciência,
+        tecnologia e liderança é essencial para a equidade.
+      </p>
+
+      <br>
+
+      <button onclick="mostrarTela('dashboard')">Voltar</button>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p>
+      Equidade em Números © 2026
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
