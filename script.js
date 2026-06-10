@@ -101,8 +101,7 @@ function carregarDashboard(){
   document.getElementById("participacao")
   .textContent = "55%";
 
-  document.getElementById("tecnologia")
-      .textContent = "28%";
+
 }
 
 // METAS
@@ -239,5 +238,22 @@ function mostrarSenha(){
     icone.textContent = "🤍";
 
   }
+
+}
+
+function enviarAjuda(){
+
+  const nome =
+  document.getElementById("nomeAjuda").value;
+
+  const mensagem =
+  document.getElementById("mensagemAjuda").value;
+
+  if(nome === "" || mensagem === ""){
+    alert("Preencha todos os campos.");
+    return;
+  }
+
+  alert("Solicitação enviada com sucesso!");
 
 }
