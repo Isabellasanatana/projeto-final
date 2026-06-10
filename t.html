@@ -37,7 +37,7 @@
         na educação e em cargos de liderança.
       </p>
 
-      <img src="https://static.vecteezy.com/ti/vetor-gratis/p1/2972314-conceito-de-igualdade-de-genero-vetor.jpg"
+      <img src="https://fadisma.com.br/wp-content/uploads/2023/03/os-desafios-para-a-igualdade-de-genero-no-cooperativismo.png"
         alt="Igualdade de gênero">
 
     </div>
@@ -200,7 +200,7 @@
  <!-- LOGIN -->
 <section id="login" class="hidden">
 
-  <div class="box centralizado">
+  <div class="box centralizado login-box">
 
     <h2>Login / Cadastro</h2>
 
@@ -248,8 +248,7 @@
   </div>
 
 </section>
-
-      
+    
   <!-- PERFIL -->
   <section id="perfil" class="hidden">
 
@@ -331,45 +330,75 @@
   </section>
 
   <!-- APOIO -->
-  <section id="apoio" class="hidden">
+<section id="apoio" class="hidden">
 
-    <div class="box centralizado">
+  <div class="box centralizado">
+    <h2>Apoio e Informação</h2>
 
-      <h2>Apoio e Informação</h2>
+    <p>📞 Central de Atendimento à Mulher — Ligue 180</p>
+    <p>🚨 Emergência Policial — 190</p>
+    <p>⚖️ Disque Direitos Humanos — 100</p>
+  </div>
 
-      <p>
-        📞 Central de Atendimento à Mulher — Ligue 180
-      </p>
+  <div class="box centralizado">
+    <h2>Solicitar Apoio</h2>
 
-      <br>
+    <input
+      type="text"
+      id="nomeAjuda"
+      placeholder="Seu nome"
+    >
 
-      <p>
-        📚 Educação e conscientização ajudam a combater
-        desigualdades e violências de gênero.
-      </p>
+    <br>
 
-      <br>
+    <textarea
+      id="mensagemAjuda"
+      placeholder="Descreva sua situação"
+    ></textarea>
 
-      <p>
-        💜 Incentivar mulheres em áreas como ciência,
-        tecnologia e liderança é essencial para a equidade.
-      </p>
+    <br>
 
-      <br>
+    <button onclick="enviarAjuda()">
+      Enviar Solicitação
+    </button>
+  </div>
 
-      <button onclick="mostrarTela('dashboard')">Voltar</button>
+  <div class="box centralizado">
+    <h2>Links Úteis</h2>
 
-    </div>
+    <p>ONU Mulheres Brasil</p>
+    <p>Ministério das Mulheres</p>
+    <p>Portal Gov.br</p>
+  </div>
 
-  </section>
+  <div class="box centralizado">
+    <h2>Informações</h2>
 
-  <footer>
     <p>
-      Equidade em Números © 2026
+      💜 Nenhuma forma de violência contra a mulher deve ser ignorada.
     </p>
+
+    <p>
+      📚 Informação e educação são ferramentas fundamentais para promover a igualdade.
+    </p>
+
+    <button onclick="mostrarTela('dashboard')">
+      Voltar
+    </button>
+  </div>
+
+</section>
   </footer>
 
   <script src="script.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 </body>
 
