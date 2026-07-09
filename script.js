@@ -1,4 +1,12 @@
+let historicoTelas = [];
+
 function mostrarTela(tela){
+
+  const atual = document.querySelector("section:not(.hidden)");
+
+  if(atual && atual.id !== tela){
+    historicoTelas.push(atual.id);
+  }
 
   document.querySelectorAll("section").forEach(sec=>{
     sec.classList.add("hidden");
@@ -7,11 +15,26 @@ function mostrarTela(tela){
   document.getElementById(tela).classList.remove("hidden");
 }
 
+// VOLTAR — retorna para a última tela visitada
+function voltar(){
+
+  const anterior = historicoTelas.pop();
+
+  document.querySelectorAll("section").forEach(sec=>{
+    sec.classList.add("hidden");
+  });
+
+  document.getElementById(anterior || "home").classList.remove("hidden");
+
+}
+
 // LOGIN
 function login(){
 
-  const email = document.getElementById("email").value;
-  const senha = document.getElementById("senha").value;
+  // trim() remove espaços acidentais (ex: autofill do navegador)
+  // e o email é normalizado para minúsculas, já que email não deve ser case-sensitive
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const senha = document.getElementById("senha").value.trim();
 
   if(!email || !senha){
     alert("Preencha todos os campos!");
@@ -55,9 +78,14 @@ function login(){
 
     mostrarTela("dashboard");
 
+  }else if(email !== usuarioSalvo.email){
+
+    // Já existe uma conta cadastrada neste navegador com OUTRO email
+    alert("Já existe uma conta cadastrada neste navegador com o email: " + usuarioSalvo.email + "\nUse esse email para entrar, ou limpe os dados do site para cadastrar uma nova conta.");
+
   }else{
 
-    alert("Email ou senha incorretos!");
+    alert("Senha incorreta para o email " + email + ".");
 
   }
 
@@ -92,15 +120,9 @@ function salvarPerfil(){
 // DASHBOARD
 function carregarDashboard(){
 
-  document.getElementById("lideranca")
-  .textContent = "32%";
+  document.getElementById("lideranca").textContent = "Carregando...";
 
-  document.getElementById("salario")
-  .textContent = "15%";
-
-  document.getElementById("participacao")
-  .textContent = "55%";
-
+  document.getElementById("salario").textContent = "15%";
 
 }
 
@@ -207,14 +229,16 @@ function verificarLogin(){
 }
 
 // INICIAR SITE
-window.onload = ()=>{
 
-  verificarLogin();
-  carregarDashboard();
-  mostrarMetas();
+window.addEventListener("load", () => {
 
-}
+    verificarLogin();
+    carregarDashboard();
+    mostrarMetas();
+    carregarDados();
+    carregarLideranca();
 
+});
 
 
 function mostrarSenha(){
@@ -229,7 +253,7 @@ function mostrarSenha(){
 
     senha.type = "text";
 
-    icone.textContent = "💗";
+    icone.textContent = "💜";
 
   }else{
 
@@ -255,5 +279,81 @@ function enviarAjuda(){
   }
 
   alert("Solicitação enviada com sucesso!");
+
+}
+
+async function carregarDados() {
+
+    try {
+
+        const resposta = await fetch("https://api.worldbank.org/v2/country/BRA/indicator/SL.TLF.CACT.FE.ZS?format=json");
+
+        const dados = await resposta.json();
+
+        console.log(dados);
+
+        // Procura o primeiro registro que tenha um valor válido
+        const registro = dados[1].find(item => item.value !== null);
+
+        if (registro) {
+
+            document.getElementById("participacao").textContent =
+                registro.value.toFixed(1) + "%";
+
+        } else {
+
+            document.getElementById("participacao").textContent = "Sem dados";
+
+        }
+
+    } catch (erro) {
+
+        console.error("Erro ao carregar API:", erro);
+
+        document.getElementById("participacao").textContent = "Erro";
+
+    }
+
+}
+
+// LIDERANÇA FEMININA — % de mulheres no parlamento nacional (Brasil)
+// Fonte: World Bank API — indicador SG.GEN.PARL.ZS
+async function carregarLideranca() {
+
+    try {
+
+        const resposta = await fetch("https://api.worldbank.org/v2/country/BRA/indicator/SG.GEN.PARL.ZS?format=json&per_page=20");
+
+        const dados = await resposta.json();
+
+        // Procura o registro mais recente com valor válido
+        const registro = dados[1].find(item => item.value !== null);
+
+        const card = document.getElementById("lideranca");
+        const barra = card.closest(".card").querySelector(".bar-fill");
+
+        if (registro) {
+
+            const valor = registro.value.toFixed(1);
+
+            card.textContent = valor + "%";
+
+            if (barra) {
+                barra.style.width = valor + "%";
+            }
+
+        } else {
+
+            card.textContent = "Sem dados";
+
+        }
+
+    } catch (erro) {
+
+        console.error("Erro ao carregar liderança feminina:", erro);
+
+        document.getElementById("lideranca").textContent = "Erro";
+
+    }
 
 }
